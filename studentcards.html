@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script> 
+    <style>
+        .jlist{
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            justify-content: space-evenly;
+        }
+        .jlist li{
+            justify-items: center;
+            box-shadow: 1px 1px 5px 1px rgb(132, 140, 140);
+            padding: 10px;
+            margin: 10px;
+        }
+        /* img{
+            width:300px;
+            height: 300px;
+        } */
+        /* ul li{
+            justify-items: center;
+        } */
+    </style>
+</head>
+<body>
+    <div id="d1"></div>
+    <script type="text/babel">
+        const students = [
+            {
+                name: "Emily Clark",
+                age: 19,
+                course: "Biology",
+                image: "https://randomuser.me/api/portraits/women/50.jpg",
+                gender: "female"
+            },
+            {
+                name: "Michael Lee",
+                age: 24,
+                course: "Engineering",
+                image: "https://randomuser.me/api/portraits/men/60.jpg",
+                gender: "male"
+            },
+            {
+                name: "Sophia Turner",
+                age: 20,
+                course: "Literature",
+                image: "https://randomuser.me/api/portraits/women/68.jpg",
+                gender: "female"
+            },
+            {
+                name: "David Kim",
+                age: 22,
+                course: "Economics",
+                image: "https://randomuser.me/api/portraits/men/44.jpg",
+                gender: "male"
+            },
+            {
+                name: "Olivia Martinez",
+                age: 21,
+                course: "Art History",
+                image: "https://randomuser.me/api/portraits/women/72.jpg",
+                gender: "female"
+            },
+            {
+                name: "William Scott",
+                age: 23,
+                course: "Political Science",
+                image: "https://randomuser.me/api/portraits/men/52.jpg",
+                gender: "male"
+            },
+            {
+                name: "Ava Patel",
+                age: 20,
+                course: "Philosophy",
+                image: "https://randomuser.me/api/portraits/women/55.jpg",
+                gender: "female"
+            },
+            {
+                name: "James Wilson",
+                age: 22,
+                course: "Business",
+                image: "https://randomuser.me/api/portraits/men/41.jpg",
+                gender: "male"
+            },
+            {
+                name: "Mia Chen",
+                age: 19,
+                course: "Psychology",
+                image: "https://randomuser.me/api/portraits/women/43.jpg",
+                gender: "female"
+            },
+            {
+                name: "Benjamin Evans",
+                age: 24,
+                course: "Sociology",
+                image: "https://randomuser.me/api/portraits/men/38.jpg",
+                gender: "male"
+            },
+            {
+                name: "Charlotte Green",
+                age: 21,
+                course: "Music",
+                image: "https://randomuser.me/api/portraits/women/36.jpg",
+                gender: "female"
+            },
+            {
+                name: "John Doe",
+                age: 20,
+                course: "Computer Science",
+                image: "https://randomuser.me/api/portraits/men/75.jpg",
+                gender: "male"
+            },
+            {
+                name: "Jane Smith",
+                age: 22,
+                course: "Mathematics",
+                image: "https://randomuser.me/api/portraits/women/65.jpg",
+                gender: "female"
+            },
+            {
+                name: "Alice Johnson",
+                age: 21,
+                course: "Physics",
+                image: "https://randomuser.me/api/portraits/women/45.jpg",
+                gender: "female"
+            },
+            {
+                name: "Bob Brown",
+                age: 23,
+                course: "Chemistry",
+                image: "https://randomuser.me/api/portraits/men/35.jpg",
+                gender: "male"
+            },
+            {
+                name: "Lucas White",
+                age: 21,
+                course: "History",
+                image: "https://randomuser.me/api/portraits/men/34.jpg",
+                gender: "male"
+            }
+        ];
+        var jcard=<ul className='jlist'>{
+            students.map((student)=>{
+                return <li style={student.gender=='male'? {backgroundColor:'lightblue'} : {backgroundColor:'pink'}}>
+                    <img src= {student.image}/>
+                    <h3> {student.name}</h3> 
+                    <h4>{student.gender}</h4>
+                    <h4>{student.age}</h4> 
+                    <p><b> {student.course} </b></p></li>
+            })
+        }</ul>
+        ReactDOM.render(jcard,document.getElementById('d1'));
+    </script>
+</body>
+</html>

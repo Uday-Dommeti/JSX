@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script> 
+</head>
+<body>
+    <div id="d1"></div>
+    <div id="d2"></div>
+    <div id="d3"></div>
+    <div id="d4"></div>
+    <div id="d5"></div>
+    <div id="d6"></div>
+    <div id="d7"></div>
+    <div id="d8"></div>
+    <div id="d9"></div>
+    <div id="d10"></div>
+    <div id="d11"></div>
+    <script type="text/babel">
+        let ar=[2,4,5,3,[66,55],2,12,3,5];
+        let heroines=['Ana de armas','Scarlet Johnassen','Elizabeth Olsen'];
+        let num=132.45;
+        let name='praveen';
+        let q=5,p=9;
+        let merge=[...ar,...heroines];
+        var x=React.createElement('h1',{style:{color:'red'}},"Hello");
+        ReactDOM.render(x,document.getElementById('d1'));
+
+        var y=<h2>Good Day!!</h2>
+        ReactDOM.render(y,document.getElementById('d2'));
+
+        var z=<h3>{10-66*7/98+9}</h3>
+        ReactDOM.render(z,document.getElementById('d3'));
+
+        var a=<h3>{'Uday'+'Dommeti'}</h3>
+        ReactDOM.render(a,document.getElementById('d4'));
+        
+        var b=<h3>{900 || 6}</h3>
+        ReactDOM.render(b,document.getElementById('d5'));
+
+        var jar2=<span>
+                {
+                    ar.flat().sort((c,d)=>{return c>d?1:-1}).map((e,i) => {
+                    return <li key={i}> {e}<sup>2</sup>={e*e}</li>
+                    })
+                }
+            </span> 
+        ReactDOM.render(jar2,document.getElementById('d6'));
+
+        var jheroines=<ul>
+                {
+                    heroines.sort().map((heroine,i)=>{
+                        return <li key={i}>{heroine}</li>
+                    })
+                }
+                </ul>
+        ReactDOM.render(jheroines,document.getElementById('d7'));
+
+        var jroot=<b>{
+            Math.sqrt(14)+' '+ Math.trunc(num) 
+        } </b>
+        ReactDOM.render(jroot,document.getElementById('d8'));
+
+        var jstr=<b>{
+            name.toUpperCase()+' '+ name.length +' '+name.split('').reverse().join('')
+        }</b>
+        ReactDOM.render(jstr,document.getElementById('d9'));
+
+        var jnum=<b>{
+            q>p ? q : p + q%2==0 ? 'Even' : 'Odd'
+        }</b>
+        ReactDOM.render(jnum,document.getElementById('d10'));
+
+        var jmerge=<b>{merge.toString().split('')}</b>
+        ReactDOM.render(jmerge,document.getElementById('d11'));
+
+    </script>
+</body>
+</html>

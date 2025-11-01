@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script> 
+</head>
+<body>
+    <div id="d1"></div>
+    <div id="d2"></div>
+    <div id="d3"></div>
+    <div id="d4"></div>
+    <div id="d5"></div>
+    <script type="text/babel">
+        var a=90,b=200,c=88;
+        let ar=[45,65,7,8,42,6];
+        var jcom=<>{
+                    (a>b ? a : b) + ' is greater'
+        }</>
+        ReactDOM.render(jcom,document.getElementById('d1'));
+        var jeo=<>{
+            a%2==0 ? 'Even' : 'Odd'
+        }</>
+        ReactDOM.render(jeo,document.getElementById('d2'));
+        var jpos=<>{
+            a>0 ? 'Positive' : a==0? 'Neither positive nor Negative': 'Negative'
+        }</>
+        ReactDOM.render(jpos,document.getElementById('d3'));
+        var jgre=<>{
+            a>=b && a>=c ? a +' is greatest' : b>a && b>=c ? b + " is greatest" : c +" is greatest"
+        }</>
+        ReactDOM.render(jgre,document.getElementById('d4'));
+        var jodd=<>{
+            ar.filter((e)=>{
+                return e%2!=0;
+            })
+        }</>
+        ReactDOM.render(jodd,document.getElementById('d5'));
+    </script>
+</body>
+</html>
